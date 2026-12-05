@@ -1,21 +1,25 @@
 # Vayyar Care
 
-Intégration Vayyar Care pour Gladys Assistant.
+Détection de chute sans caméra avec les capteurs radar Vayyar Care.
 
 ## Installation
 
-1. Dans Gladys, ouvrez **Intégrations**, puis le store des intégrations externes.
-2. Cherchez **Vayyar Care** et cliquez sur **Installer**.
-3. Attendez que le conteneur démarre : l'intégration apparaît dans la liste.
+Dans Gladys, ouvrez **Intégrations**, puis la boutique des intégrations externes, cherchez **Vayyar Care** et cliquez sur **Installer**.
 
 ## Configuration
 
-Ouvrez l'onglet **Configuration** de l'intégration et remplissez les champs demandés. Chaque champ est expliqué directement à l'écran. Enregistrez : l'intégration se connecte et affiche son état.
+Ouvrez l'onglet **Configuration** et saisissez l'e-mail et le mot de passe de votre compte Vayyar Care. L'adresse de l'API cloud et l'intervalle de rafraîchissement (une minute minimum) peuvent rester par défaut. **Tester la connexion** vérifie vos identifiants.
 
 ## Utilisation
 
-Les appareils trouvés par l'intégration apparaissent dans Gladys. Vous pouvez les ajouter à vos tableaux de bord et les utiliser dans vos scènes.
+Chaque capteur du compte devient un appareil avec une **alerte de chute**, un état de **présence** et un niveau de **batterie**. L'intégration passe uniquement par le cloud Vayyar : aucune connexion locale n'est utilisée.
+
+## Scènes et tableaux de bord
+
+- Déclencheurs : **Chute détectée** (une fois par alerte) et **Capteur hors ligne**, filtrables par capteur, avec la pièce comme variable.
+- Action : **Rafraîchir les capteurs**, qui renvoie le nombre de capteurs, si une alerte de chute est active et le nombre de capteurs hors ligne.
+- Widget : **État des capteurs** affiche chaque capteur (chute, hors ligne, tout va bien) avec un bouton de rafraîchissement.
 
 ## Aide
 
-Une question ou un problème ? Posez-la sur le [forum de la communauté Gladys](https://community.gladysassistant.com) ou ouvrez une issue sur le [dépôt GitHub](https://github.com/gboulvin/gladys-vayyar-care/issues).
+Une question ou un problème ? Demandez sur le [forum de la communauté Gladys](https://community.gladysassistant.com) ou ouvrez une issue sur le [dépôt GitHub](https://github.com/gboulvin/gladys-vayyar-care/issues). Ce n'est pas un dispositif médical : ne vous y fiez jamais seul pour la sécurité d'une personne.
