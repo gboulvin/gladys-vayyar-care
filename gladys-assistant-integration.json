@@ -3,177 +3,263 @@
   "type": "device",
   "name": "Vayyar Care",
   "description": {
-    "en": "Détection de chute sans caméra",
-    "fr": "Intégration Vayyar Care pour Gladys Assistant.",
-    "de": "Vayyar Care-Integration für Gladys Assistant.",
-    "es": "Integración de Vayyar Care para Gladys Assistant."
+    "en": "Camera-free fall detection with Vayyar Care radar sensors",
+    "fr": "Détection de chute sans caméra avec les capteurs Vayyar Care",
+    "de": "Sturzerkennung ohne Kamera mit Vayyar-Care-Sensoren",
+    "es": "Detección de caídas sin cámara con sensores Vayyar Care"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-vayyar-care:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-vayyar-care/main/cover.png",
   "categories": ["security"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
-      "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+      "label": {
+        "en": "Your Vayyar Care account",
+        "fr": "Votre compte Vayyar Care",
+        "de": "Dein Vayyar-Care-Konto",
+        "es": "Tu cuenta de Vayyar Care"
       },
-      "links": [
-        {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
-        }
-      ]
+      "description": {
+        "en": "Sign in with the account of the Vayyar Care app. The sensors of the account appear as devices.",
+        "fr": "Connectez-vous avec le compte de l'application Vayyar Care. Les capteurs du compte deviennent des appareils.",
+        "de": "Melde dich mit dem Konto der Vayyar-Care-App an. Die Sensoren des Kontos erscheinen als Geräte.",
+        "es": "Inicia sesión con la cuenta de la app Vayyar Care. Los sensores de la cuenta aparecen como dispositivos."
+      }
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "email",
+      "type": "string",
+      "label": {
+        "en": "Email",
+        "fr": "E-mail",
+        "de": "E-Mail",
+        "es": "Correo electrónico"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
+      "placeholder": {
+        "en": "name@example.com",
+        "fr": "nom@exemple.fr",
+        "de": "name@beispiel.de",
+        "es": "nombre@ejemplo.es"
+      },
       "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "default": ""
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "key": "password",
+      "type": "secret",
+      "label": {
+        "en": "Password",
+        "fr": "Mot de passe",
+        "de": "Passwort",
+        "es": "Contraseña"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
+      "required": true
     },
     {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
+      "key": "api_url",
+      "type": "string",
+      "label": {
+        "en": "Cloud API address",
+        "fr": "Adresse de l'API cloud",
+        "de": "Adresse der Cloud-API",
+        "es": "Dirección de la API en la nube"
+      },
+      "description": {
+        "en": "Leave the default unless support gives you another address.",
+        "fr": "Gardez la valeur par défaut sauf indication contraire du support.",
+        "de": "Standardwert beibehalten, außer der Support nennt eine andere Adresse.",
+        "es": "Deja el valor por defecto salvo que el soporte indique otra dirección."
+      },
       "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "default": "https://api.vayyarhome.com"
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the cloud is read, in seconds (one minute minimum).",
+        "fr": "Fréquence de lecture du cloud, en secondes (une minute minimum).",
+        "de": "Wie oft die Cloud gelesen wird, in Sekunden (mindestens eine Minute).",
+        "es": "Con qué frecuencia se lee la nube, en segundos (mínimo un minuto)."
       },
       "required": false,
-      "default": 300,
+      "default": 60,
       "min": 60,
       "max": 3600
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "fall_detected",
+      "label": {
+        "en": "Fall detected",
+        "fr": "Chute détectée",
+        "de": "Sturz erkannt",
+        "es": "Caída detectada"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "A sensor detected a fall (fired once per alert).",
+        "fr": "Un capteur a détecté une chute (émis une fois par alerte).",
+        "de": "Ein Sensor hat einen Sturz erkannt (einmal pro Alarm).",
+        "es": "Un sensor detectó una caída (una vez por alerta)."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
+          "label": {
+            "en": "Sensor",
+            "fr": "Capteur",
+            "de": "Sensor",
+            "es": "Sensor"
+          }
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "room",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Room",
+            "fr": "Pièce",
+            "de": "Raum",
+            "es": "Habitación"
+          }
+        }
+      ]
+    },
+    {
+      "key": "sensor_offline",
+      "label": {
+        "en": "Sensor offline",
+        "fr": "Capteur hors ligne",
+        "de": "Sensor offline",
+        "es": "Sensor sin conexión"
+      },
+      "description": {
+        "en": "A sensor lost its connection to the Vayyar cloud.",
+        "fr": "Un capteur a perdu sa connexion au cloud Vayyar.",
+        "de": "Ein Sensor hat die Verbindung zur Vayyar-Cloud verloren.",
+        "es": "Un sensor perdió la conexión con la nube de Vayyar."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Sensor",
+            "fr": "Capteur",
+            "de": "Sensor",
+            "es": "Sensor"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "room",
+          "type": "string",
+          "label": {
+            "en": "Room",
+            "fr": "Pièce",
+            "de": "Raum",
+            "es": "Habitación"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "refresh_sensors",
+      "label": {
+        "en": "Refresh the sensors",
+        "fr": "Rafraîchir les capteurs",
+        "de": "Sensoren aktualisieren",
+        "es": "Actualizar los sensores"
       },
-      "timeout_seconds": 15,
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ],
+      "description": {
+        "en": "Read the Vayyar cloud now and report the sensors state.",
+        "fr": "Lit le cloud Vayyar maintenant et donne l'état des capteurs.",
+        "de": "Liest die Vayyar-Cloud jetzt und meldet den Sensorstatus.",
+        "es": "Lee la nube de Vayyar ahora e informa del estado de los sensores."
+      },
+      "timeout_seconds": 30,
       "outputs": [
         {
-          "key": "signalled",
+          "key": "sensor_count",
+          "type": "number",
+          "label": {
+            "en": "Sensors",
+            "fr": "Capteurs",
+            "de": "Sensoren",
+            "es": "Sensores"
+          }
+        },
+        {
+          "key": "fall_active",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": {
+            "en": "Fall alert active",
+            "fr": "Alerte de chute active",
+            "de": "Sturzalarm aktiv",
+            "es": "Alerta de caída activa"
+          }
+        },
+        {
+          "key": "offline_count",
+          "type": "number",
+          "label": {
+            "en": "Offline sensors",
+            "fr": "Capteurs hors ligne",
+            "de": "Offline-Sensoren",
+            "es": "Sensores sin conexión"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "care_status",
+      "label": {
+        "en": "Care status",
+        "fr": "État des capteurs",
+        "de": "Sensorstatus",
+        "es": "Estado de sensores"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Fall alert and connection of each Vayyar Care sensor.",
+        "fr": "Alerte de chute et connexion de chaque capteur Vayyar Care.",
+        "de": "Sturzalarm und Verbindung jedes Vayyar-Care-Sensors.",
+        "es": "Alerta de caída y conexión de cada sensor Vayyar Care."
+      },
+      "icon": "shield",
+      "action_timeout_seconds": 30
     }
   ]
 }

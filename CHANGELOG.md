@@ -13,5 +13,16 @@ the notes of the version's GitHub Release.
 ### Added
 
 - First version of the Vayyar Care integration, created from the Gladys JavaScript template.
+- Cloud connection to a Vayyar Care account: one device per sensor (fall alert, presence, battery) and a connection test action.
+- Scene triggers `fall_detected` and `sensor_offline`, scene action `refresh_sensors` and the `care_status` dashboard widget.
+- Manifest descriptions, documentation and cover image for Vayyar Care, in English, French, German and Spanish.
+
+### Changed
+
+- Updated the SDK check: `@gladysassistant/integration-sdk` is already at its latest version (0.16.1).
+
+### Removed
+
+- The template demo devices, Open-Meteo weather example, and their manifest entries, tests and documentation.
 
 [Unreleased]: https://github.com/gboulvin/gladys-vayyar-care/commits/main
